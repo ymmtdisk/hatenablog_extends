@@ -19,36 +19,37 @@ if (typeof HatenaBookmarkCommentWidget !== "undefined") {
 
 /**
  * 括弧の文字列にspan設定
- * タグを除外して検索・置換するように修正
- * アトリビュート以外を確認して置換するように修正
+ * innerHTMLを書き換えるとiframeが再読み込みされるため、括弧の範囲だけをspanで囲む
  */
 function spanParentheses(expr)
 {
   $(expr).each(function(){
-    var text = $(this).html();
-    var _text = $(this).html();
-    var tags = [];
-    $.each((_text+"<").match(/<(".*?"|'.*?'|[^'"])*?>/gmi), function(i, tag){
-    	tags.push(tag);
-    });
-    $.each(_text.match(/([（](?:[^（）]*|[^（）]*[（][^）]*[）][^（）]*)[）])/gmi), function(i, t){
-      var is_attr = false;
-	  var replaced = [];
-      $.each(tags, function(i, tag){
-        if(tag.indexOf(t) != -1)
-        {
-          is_attr = true;
+    var root = this;
+    var matches = Array.from(root.textContent.matchAll(/（(?:[^（）]*|[^（）]*（[^）]*）[^（）]*)）/g));
+    // 囲むとテキストノードが分割されるため、後ろから処理する
+    matches.reverse().forEach(function(match){
+      var start = match.index;
+      var end = start + match[0].length;
+      var range = document.createRange();
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      var pos = 0;
+      var node;
+      while (node = walker.nextNode()) {
+        var next = pos + node.data.length;
+        if (pos <= start && start < next) range.setStart(node, start - pos);
+        if (end <= next) {
+          range.setEnd(node, end - pos);
+          break;
         }
-      });
-      if(!is_attr && !replaced.includes(t))
-      {
-        _t = "<span class=\"parentheses\">" + t + "</span>";
-        text = text.replaceAll(t,_t);
-		    tags.push(t);
+        pos = next;
       }
-    	// _t = t.replace(/([（](?:[^（）]*|[^（）]*[（][^）]*[）][^（）]*)[）])/gmi, "<span class=\"parentheses\">$1</span>");
+      var parent = range.startContainer.parentNode;
+      // タグをまたぐ括弧と、処理済みの括弧は対象外
+      if (parent !== range.endContainer.parentNode || parent.closest("span.parentheses")) return;
+      var span = document.createElement("span");
+      span.className = "parentheses";
+      range.surroundContents(span);
     });
-    $(this).html(text);
   });
 }
 
@@ -80,18 +81,16 @@ jQuery(function($) {
   // コメント部分にも適用を試みる。
   // 非推奨になった Mutation events を Mutation Observers に置き換えよう - ログろいど
   // https://logroid.blogspot.com/2013/07/javascript-dom-mutation-events-observer.html
-  var mo = new MutationObserver(function(mutationRecords){
+  var mo = new MutationObserver(function(){
     spanParentheses(".comment-content p, .comment-content li");
-    mutationOff();
   });
-  mo.observe($('.comment-box').get(0), {
-    childList: true,
-    subtree: true
+  // 固定ページや一覧ページには.comment-boxがない
+  $(".comment-box").each(function(){
+    mo.observe(this, {
+      childList: true,
+      subtree: true
+    });
   });
-  function mutationOff()
-  {
-    mo.disconnect();
-  }
 
   /**
    * hostnameを判別して、外部サイトへのリンクは新しいタブで開く
@@ -103,7 +102,7 @@ jQuery(function($) {
         .attr({ target: "_blank" });
     }
       // .not('[href*="' + location.hostname + '"]')
-    if($(this).is('[href*="amazon\.co\.jp"]') || $(this).is('[href*="amzn\.to"]'))
+    if($(this).is('[href*="amazon\.co\.jp"]') || $(this).is('[href*="amzn\.to"]') || $(this).is('[href*="\/\/link\.amazon\/"]'))
     {
       $(this)
         .addClass("amzn_link");
@@ -149,8 +148,9 @@ jQuery(function($) {
    */
   $(".entry-content a").not(".keyword").not(".entry-see-more").each(function(i, obj) {
     var $item = $(obj);
-    if ($item.attr("href") && $item.attr("href").indexOf("#") == 0) return; // アンカーであれば次へ
-    $item.after(hateb($item.attr("href")));
+    var href = $item.attr("href");
+    if (!href || href.indexOf("#") == 0) return; // hrefなし、またはアンカーであれば次へ
+    $item.after(hateb(href));
   });
 
   /**
@@ -160,7 +160,7 @@ jQuery(function($) {
   function hateb(url) {
     // http://iwb.jp/jquery-abbr-text/
     if (url.match(/^\//)) {
-      url += "https://blog.ymmtdisk.jp";
+      url = "https://blog.ymmtdisk.jp" + url;
     }
     var hateb_api = "https://b.hatena.ne.jp/entry/";
     var $hateb_icon = $("<img />", { src: hateb_api + "image/" + url });
