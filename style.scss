@@ -1,0 +1,595 @@
+// ブログが読み込むのは style.min.css。このファイルを編集したら、次のコマンドで作り直す
+// npx sass style.scss style.min.css --style=compressed --no-source-map --no-charset
+
+$color-text: #333;
+$color-sub: #999;
+$color-line: #ccc;
+$color-pale: #eee;
+
+$bp-sp: 480px;
+$bp-tablet: 768px;
+$bp-pc: 1024px;
+
+@mixin sp {
+  @media screen and (max-width: $bp-sp) {
+    @content;
+  }
+}
+
+@mixin min($width) {
+  @media screen and (min-width: $width) {
+    @content;
+  }
+}
+
+/* 全体 */
+body {
+  font-family: Arial, Meiryo, Helvetica, sans-serif;
+
+  @media (min-width: #{$bp-sp + 1px}) {
+    font-size: 18px;
+    line-height: 1.8;
+  }
+}
+
+p {
+  margin: 1.6em 0;
+}
+
+div.entry-content p:first-child {
+  margin: 0 0 1.6em;
+}
+
+ul,
+ol {
+  margin: 0 0 1.6em 2em;
+  padding: 0;
+}
+
+// 画像の保存をできる限り防ぐ
+img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+hr {
+  background-color: transparent;
+  height: auto;
+  margin: 2em auto;
+
+  &::before {
+    font: normal normal normal .8em FontAwesome;
+    content: "\f111　\f111　\f111";
+    display: block;
+    font-weight: bold;
+    text-align: center;
+    color: $color-sub;
+  }
+}
+
+// script.js が括弧書きに付けるクラス
+span.parentheses {
+  font-size: 80%;
+
+  span.parentheses {
+    font-size: 100%;
+  }
+}
+
+.id {
+  font-weight: normal;
+}
+
+/* ヘッダー */
+#blog-title {
+  padding-top: 36px;
+  padding-bottom: 36px;
+
+  @include min($bp-tablet) {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}
+
+.header-image-only #blog-title #blog-title-inner {
+  @include sp {
+    height: 100px;
+    background-size: contain;
+  }
+}
+
+/* パンくずリスト */
+#top-box {
+  background-color: #fff;
+  border-bottom: 0;
+
+  .breadcrumb {
+    margin-bottom: 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+
+/* 見出し */
+// 見出しの左に付ける記号の共通部分
+%heading-mark {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: absolute;
+  color: $color-sub;
+  line-height: 1;
+  width: 1.6rem;
+  height: 100%;
+}
+
+article h1,
+.archive-entries h1 {
+  font-size: 1.8em;
+  font-weight: normal;
+}
+
+article h2,
+h2.archive-heading,
+.archive-header-category .archive-heading {
+  font-size: 2em;
+  font-weight: normal;
+  border-left: 1px solid $color-text;
+  margin: 2em 0 1em -15px;
+  padding: 1.5em 0 .2em 15px;
+}
+
+article {
+  h3 {
+    font-size: 1.8em;
+    font-weight: normal;
+    border-left: 4px double $color-text;
+    margin-left: -.5em;
+    margin-bottom: 1.5em;
+    padding: .5em .5em .3em;
+  }
+
+  h4,
+  h5,
+  h6 {
+    position: relative;
+    vertical-align: middle;
+    color: $color-text;
+    font-size: 1.4em;
+    font-weight: normal;
+    margin-top: 1.6em;
+    margin-bottom: 1.6em;
+    padding: 5px 0 0 .5em;
+
+    &::before {
+      @extend %heading-mark;
+    }
+  }
+
+  h4::before {
+    content: "\2588";
+    top: 7px;
+    left: -15px;
+  }
+
+  h5 {
+    padding-left: 1.3em;
+
+    &::before {
+      content: "\259B";
+      top: 5px;
+      left: 0;
+      color: $color-line;
+    }
+  }
+
+  h6 {
+    font-size: 1.3em;
+    padding-left: 1.2em;
+
+    &::before {
+      content: "\259E";
+      top: 6px;
+      left: 0;
+      color: $color-line;
+    }
+  }
+}
+
+// 記事下やサイドバーのタイトルはh4と同等の装飾
+.hatena-module-title {
+  position: relative;
+  vertical-align: middle;
+  font-size: 1em;
+  font-weight: normal;
+  margin-left: -1em;
+  padding-left: 1em;
+
+  &::before {
+    @extend %heading-mark;
+    content: "\2588";
+    font-size: 1em;
+    width: 1em;
+    top: 3px;
+    left: 0;
+  }
+}
+
+/* 本文 */
+.entry-content {
+  li {
+    margin-bottom: .3em;
+  }
+
+  a.keyword {
+    text-decoration: none;
+    border-bottom: 1px dashed $color-line;
+  }
+
+  summary {
+    cursor: pointer;
+    color: inherit;
+    text-decoration: underline;
+    overflow-wrap: break-word;
+    transition: color .15s ease-in-out, background-color .15s ease-in-out, opacity .15s ease-in-out;
+
+    &::before {
+      font-weight: bold;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      content: "\2756";
+    }
+  }
+}
+
+/* 引用 */
+.entry-content blockquote {
+  font-style: normal;
+  padding: 2.5em 1.6em 1.6em;
+  border: 1px solid $color-line;
+  border-radius: 5px !important;
+
+  &::before {
+    color: $color-line;
+    background: transparent;
+    content: "“";
+    font: 80px/1 Georgia, serif;
+    position: absolute;
+    top: .5rem;
+    left: 1.6rem;
+    z-index: 0;
+
+    @include sp {
+      font: 60px/1 Georgia, serif;
+    }
+  }
+}
+
+.entry-content li > blockquote {
+  margin-top: .3em;
+  margin-bottom: .3em;
+}
+
+blockquote {
+  p {
+    font-size: .85em;
+    margin-bottom: 1.6em !important;
+    z-index: 1;
+
+    @include sp {
+      font-size: 1em !important;
+    }
+  }
+
+  cite {
+    margin-top: 1em;
+    margin-bottom: 1em;
+  }
+}
+
+// はてなの埋め込みで同時に出力されるタグを隠す
+// 引用の中ではテーマの display: block が優先されるため、visibility も必要
+cite.hatena-citation {
+  display: none;
+  visibility: hidden;
+}
+
+.requote-button.is-visible {
+  display: block;
+  float: right;
+}
+
+/* 画像 */
+.figure-image {
+  margin: 10px auto;
+
+  @include sp {
+    margin: 6px auto;
+  }
+
+  > span img {
+    margin-bottom: 0;
+  }
+
+  figcaption {
+    margin: 10px auto 1.5em;
+  }
+}
+
+/* 脚注 */
+a.hatena-footnote {
+  vertical-align: super;
+  font-size: 75%;
+  margin: 0 1px;
+}
+
+div.footnote {
+  margin: 2em 0;
+
+  &::before {
+    display: block;
+    content: "* 脚注";
+    margin: 0 0 1em;
+  }
+}
+
+.entry-content .footnote p.footnote {
+  font-size: .9em;
+  margin: 0 0 .5em;
+  padding-left: 1.8em;
+  text-indent: -1.7em;
+}
+
+/* 目次 */
+.table-of-contents {
+  margin: 0 0 1.6em;
+  padding: 1em 0 !important;
+  background: #f0f9ff;
+
+  &::before {
+    content: "- 目 次 -";
+    display: inline-block;
+    font-weight: bold;
+    margin-left: 1em;
+    margin-bottom: .5em;
+  }
+
+  > li {
+    margin-left: 2em;
+  }
+
+  li li {
+    margin-left: 0;
+  }
+}
+
+/* 続きを読むボタン、コメントボタン */
+.entry-content a.entry-see-more,
+.leave-comment-title {
+  display: block;
+  color: $color-pale;
+  background-color: $color-text;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 3px;
+
+  &:hover {
+    color: $color-pale;
+    text-decoration: none;
+    background-color: #555;
+  }
+}
+
+.leave-comment-title {
+  display: inline-block;
+}
+
+/* はてなブックマーク数とはてなスター */
+.hatena-star img,
+.hateb_link img {
+  margin: auto 5px;
+  border: 0;
+  vertical-align: middle;
+  border-radius: 0 !important;
+}
+
+// script.js が画像の読み込み完了時に ready を外す
+.hateb_link.ready {
+  margin: 0;
+  display: none;
+}
+
+.hatena-star a {
+  background-color: transparent !important;
+}
+
+/* 埋め込み */
+.entry-content iframe {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto 1.6em !important;
+}
+
+.entry-content .twitter-tweet iframe {
+  margin: 0 auto !important;
+}
+
+div.twitter-tweet.twitter-tweet-rendered {
+  margin-left: auto;
+  margin-right: auto;
+  border: 0;
+}
+
+.entry-content iframe.instagram-media {
+  width: calc(75% - 2px) !important;
+
+  @include sp {
+    width: calc(100% - 2px) !important;
+  }
+}
+
+// Flickrのスクリプトが付けるクラス。.entry-content iframe と同じ詳細度なので後に置く
+iframe.flickr-embed-frame {
+  margin: 0 auto !important;
+  display: block;
+}
+
+/* amazonへのリンクにアイコンを表示（商品紹介の枠内では非表示） */
+.amzn_link::after {
+  font: normal normal normal .8em FontAwesome;
+  content: "\f270";
+  margin-left: .3em;
+}
+
+.hatena-asin-detail .amzn_link::after {
+  content: "";
+  margin-left: 0;
+}
+
+/* 記事一覧 */
+.page-archive {
+  .entry-thumb {
+    width: 200px;
+    height: 200px;
+
+    @include sp {
+      width: 150px;
+      height: 150px;
+    }
+  }
+
+  // ページャが#main-innerから外に出ている対策
+  .pager.autopagerize_insert_before {
+    @include min($bp-pc) {
+      padding-right: 54px;
+    }
+  }
+}
+
+/* プロフィール */
+.about-subscription-count {
+  display: block;
+}
+
+.js-about-subscriber span {
+  display: block;
+  clear: both;
+}
+
+.hatena-module-profile .hatena-module-body {
+  p {
+    clear: both;
+
+    a {
+      text-decoration: underline;
+    }
+  }
+
+  .profile-about {
+    display: none;
+  }
+}
+
+.entry-footer .entry-footer-modules .hatena-module-profile .hatena-module-body {
+  .profile-icon {
+    margin: 0 16px 32px 0;
+  }
+
+  p {
+    margin: .5em 0;
+    clear: none;
+  }
+}
+
+.entry-footer .entry-footer-section .author.vcard {
+  display: none;
+}
+
+/* ページ遷移ボタン */
+.pager-prev::before,
+.pager-next::before {
+  content: "";
+}
+
+div > span.pager-prev,
+div > span.pager-next {
+  display: block;
+  width: auto;
+  float: none;
+
+  > a {
+    display: block;
+    position: relative;
+    padding: 1em;
+    border-collapse: collapse;
+    border-top: 1px $color-line solid;
+    border-bottom: 1px $color-line solid;
+
+    &:hover {
+      opacity: .75;
+      background: $color-pale;
+    }
+  }
+}
+
+span.pager-prev + span.pager-next {
+  margin-top: -4px;
+}
+
+// ボタンの端に薄く重ねる文字
+%pager-label {
+  display: block;
+  position: absolute;
+  top: 1rem;
+  color: $color-pale;
+  font-size: 2rem;
+  font-weight: bold;
+  font-style: italic;
+  line-height: 100%;
+  overflow: hidden;
+  padding: 0 1rem;
+}
+
+%pager-label-hover {
+  opacity: .75;
+  color: #fff;
+}
+
+div > span.pager-prev > a {
+  &::after {
+    @extend %pager-label;
+    content: "< NEWER";
+    right: 0;
+    text-align: right;
+  }
+
+  &:hover::after {
+    @extend %pager-label-hover;
+  }
+}
+
+div > span.pager-next > a {
+  &::before {
+    @extend %pager-label;
+    content: "OLDER >";
+    left: 0;
+    text-align: left;
+  }
+
+  &:hover::before {
+    @extend %pager-label-hover;
+  }
+}
+
+/* コピーライト */
+div.copyrights {
+  background-color: #fff;
+  text-align: center;
+  padding: .5em;
+
+  p {
+    font-size: 12px;
+    margin: 0;
+    padding: 0;
+  }
+}
