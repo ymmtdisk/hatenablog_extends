@@ -1,0 +1,35 @@
+# style.scss と script.js を圧縮し、GitHub Pages（code.ymmtdisk.jp）に公開する
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: |
+          mkdir _site
+          cp index.html _site/
+          npx --yes sass@2.3.0 style.scss _site/style.min.css --style=compressed --no-source-map --no-charset
+          npx --yes terser@5.51.4 script.js -c -m -o _site/script.min.js
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+      - id: deployment
+        uses: actions/deploy-pages@v5
