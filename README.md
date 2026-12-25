@@ -11,7 +11,6 @@
 | `script.js` | JavaScript の元ファイル |
 | `index.html` | `code.ymmtdisk.jp` を開いたときに `ymmtdisk.jp` へ移動させるページ |
 | `.github/workflows/deploy.yml` | 圧縮と公開を行う GitHub Actions のワークフロー |
-| `style.min.css` / `script.min.js` | ワークフロー導入前の圧縮版。更新されず、公開にも使われない |
 
 ## 編集と公開
 

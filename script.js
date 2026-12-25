@@ -127,7 +127,12 @@ jQuery(function($) {
     // スクロールの速度
     var speed = 400; // ミリ秒で記述
     var href = $(this).attr("href");
-    var target = $(href == "#" || href == "" ? "html" : href);
+    // 脚注の「:」やURLエンコードされた日本語はセレクタとして解釈できないため、idで探す
+    var id = href.slice(1);
+    var target = id == ""
+      ? document.documentElement
+      : document.getElementById(id) || document.getElementById(decodeURIComponent(id));
+    if (!target) return; // 行き先がなければブラウザの動作に任せる
     var adjust = 0;
     if ($("#header")) {
       if (ua == "pc") {
@@ -136,7 +141,7 @@ jQuery(function($) {
         adjust = 0;
       }
     }
-    var position = target.offset().top + adjust;
+    var position = $(target).offset().top + adjust;
     $("body,html").animate({ scrollTop: position }, speed, "swing");
     return false;
   });
@@ -149,7 +154,7 @@ jQuery(function($) {
   $(".entry-content a").not(".keyword").not(".entry-see-more").each(function(i, obj) {
     var $item = $(obj);
     var href = $item.attr("href");
-    if (!href || href.indexOf("#") == 0) return; // hrefなし、またはアンカーであれば次へ
+    if (!href || !href.match(/^(https?:\/)?\//i)) return; // hrefなし、アンカー、mailto:などであれば次へ
     $item.after(hateb(href));
   });
 
@@ -159,7 +164,9 @@ jQuery(function($) {
    */
   function hateb(url) {
     // http://iwb.jp/jquery-abbr-text/
-    if (url.match(/^\//)) {
+    if (url.match(/^\/\//)) {
+      url = "https:" + url;
+    } else if (url.match(/^\//)) {
       url = "https://blog.ymmtdisk.jp" + url;
     }
     var hateb_api = "https://b.hatena.ne.jp/entry/";

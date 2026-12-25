@@ -1,5 +1,4 @@
-// ブログが読み込むのは style.min.css。このファイルを編集したら、次のコマンドで作り直す
-// npx sass style.scss style.min.css --style=compressed --no-source-map --no-charset
+// ブログが読み込むのは style.min.css。master に push すると、GitHub Actions がこのファイルから作って公開する
 
 $color-text: #333;
 $color-sub: #999;
