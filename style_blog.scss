@@ -12,6 +12,7 @@
 $color-text: #333;
 $color-sub: #999;
 $color-line: #ccc;
+$color-link-hover: #0f668f; // Boilerplate の a:hover と同じ色
 $color-border: #e6e6e6; // ヘッダーとパンくずリストの下の罫線
 $color-pale: #eee;
 
@@ -661,6 +662,20 @@ iframe.flickr-embed-frame {
   p {
     margin: .5em 0;
     clear: none;
+
+    a {
+      text-decoration: none;
+    }
+  }
+}
+
+// 記事下のリンク。「コメントを書く」は濃い地に淡い文字のボタンなので除く
+.entry-footer a:not(.leave-comment-title) {
+  color: $color-text;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-link-hover;
   }
 }
 
