@@ -1,4 +1,4 @@
-# style.scss、style_portal.scss、script.js を圧縮し、GitHub Pages（code.ymmtdisk.jp）に公開する
+# style.scss、style_blog.scss、style_portal.scss、script.js を圧縮し、GitHub Pages（code.ymmtdisk.jp）に公開する
 name: Deploy to GitHub Pages
 
 on:
@@ -28,6 +28,7 @@ jobs:
           mkdir _site
           cp index.html _site/
           npx --yes sass@2.3.0 style.scss _site/style.min.css --style=compressed --no-source-map --no-charset
+          npx --yes sass@2.3.0 style_blog.scss _site/style_blog.css --style=compressed --no-source-map --no-charset
           npx --yes sass@2.3.0 style_portal.scss _site/style_portal.css --style=compressed --no-source-map --no-charset
           npx --yes terser@5.51.4 script.js -c -m -o _site/script.min.js
       - uses: actions/configure-pages@v6
