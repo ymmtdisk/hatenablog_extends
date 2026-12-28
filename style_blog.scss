@@ -12,6 +12,7 @@
 $color-text: #333;
 $color-sub: #999;
 $color-line: #ccc;
+$color-border: #e6e6e6; // ヘッダーとパンくずリストの下の罫線
 $color-pale: #eee;
 
 $bp-sp: 480px;
@@ -112,13 +113,22 @@ span.parentheses {
 }
 
 /* レイアウト */
-// 1024px 以上で2カラムにする
+// 罫線を画面の端まで引けるように、幅は外枠ではなく内側の要素で決める
 #container,
 #footer {
+  width: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+// 1024px 以上で2カラムにする
+#blog-title-inner,
+.breadcrumb-inner,
+#content-inner,
+#footer-inner {
   --gutter: 20px;
 
   box-sizing: border-box;
-  width: auto;
   max-width: calc(656px + var(--gutter) * 2);
   margin-left: auto;
   margin-right: auto;
@@ -173,14 +183,38 @@ span.parentheses {
   }
 }
 
+// ヘッダーの下と、パンくずリストの下の罫線
+#top-box,
+#content {
+  border-top: 1px solid $color-border;
+}
+
+#content {
+  padding-top: 24px;
+
+  @include min(540px) {
+    padding-top: 36px;
+  }
+
+  @include min($bp-tablet) {
+    padding-top: 48px;
+  }
+}
+
 /* リンクの色 */
 // :where で詳細度を上げずに指定し、マウスを重ねたときの色は Boilerplate のままにする
-:where(.categories, #box2) a {
+:where(.breadcrumb, .categories, #box2) a {
   color: $color-text;
 }
 
 /* カテゴリー */
-.categories a:first-child::before {
+.categories a {
+  margin-right: .8em;
+  text-decoration: none;
+}
+
+.categories a::before,
+.hatena-module-category .hatena-urllist a::before {
   @include icon($icon-folder, 1em);
   margin-right: .4em;
   vertical-align: -.1em;
@@ -189,7 +223,7 @@ span.parentheses {
 
 /* ヘッダー */
 #blog-title {
-  margin: 0 calc(var(--gutter) * -1);
+  margin: 0;
   padding-top: 36px;
   padding-bottom: 36px;
 
@@ -208,10 +242,22 @@ span.parentheses {
 
 /* パンくずリスト */
 #top-box {
+  padding-top: 24px;
+  padding-bottom: 24px;
+
+  @include min($bp-tablet) {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
   .breadcrumb {
     margin-bottom: 0;
     padding-top: 10px;
     padding-bottom: 10px;
+
+    a {
+      text-decoration: none;
+    }
   }
 }
 
@@ -620,6 +666,17 @@ iframe.flickr-embed-frame {
 
 .entry-footer .entry-footer-section .author.vcard {
   display: none;
+}
+
+/* 月別アーカイブ */
+.hatena-urllist .archive-module-year {
+  .archive-module-months {
+    margin-bottom: 0;
+  }
+
+  .archive-module-month {
+    margin-left: 2em;
+  }
 }
 
 /* 検索 */
