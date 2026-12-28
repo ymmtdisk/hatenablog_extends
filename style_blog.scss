@@ -203,7 +203,7 @@ span.parentheses {
 
 /* リンクの色 */
 // :where で詳細度を上げずに指定し、マウスを重ねたときの色は Boilerplate のままにする
-:where(.categories, #box2) a {
+:where(.breadcrumb, .categories, #box2) a {
   color: $color-text;
 }
 
@@ -254,6 +254,10 @@ span.parentheses {
     margin-bottom: 0;
     padding-top: 10px;
     padding-bottom: 10px;
+
+    a {
+      text-decoration: none;
+    }
   }
 }
 
