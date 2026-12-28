@@ -184,7 +184,7 @@ video {
 }
 
 /* 見出し */
-// 「はせる」のロゴのように、文字が枠からはみ出す
+// 「はせる」のロゴのように、文字が枠からはみ出す。文字は枠の下側に寄せる
 .portal-heading {
   position: relative;
   box-sizing: border-box;
@@ -213,11 +213,11 @@ video {
   span {
     position: absolute;
     left: 34px;
-    top: 20px;
+    bottom: 20px;
 
     @include min($bp-tablet) {
       left: 46px;
-      top: 26px;
+      bottom: 26px;
     }
   }
 }
