@@ -234,9 +234,30 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
 .categories a::before,
 .hatena-module-category .hatena-urllist a::before {
   @include icon($icon-folder, 1em);
-  margin-right: .4em;
+  margin-right: .2em;
   vertical-align: -.1em;
   color: $color-sub;
+}
+
+// サイドバーでは、入る分だけ1行に並べて折り返す
+.hatena-module-category .hatena-urllist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em 1em;
+
+  li {
+    padding: 0;
+  }
+
+  // リンクの文字の前後にある空白を詰める
+  a {
+    display: inline-flex;
+    align-items: center;
+
+    &::before {
+      flex: none;
+    }
+  }
 }
 
 /* ヘッダー */
