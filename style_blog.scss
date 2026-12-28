@@ -704,6 +704,15 @@ iframe.flickr-embed-frame {
 /* ページ遷移ボタン */
 .pager {
   display: block;
+
+  a {
+    color: $color-text;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-link-hover;
+    }
+  }
 }
 
 .pager-next {
