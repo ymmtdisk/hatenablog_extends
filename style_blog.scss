@@ -13,7 +13,7 @@ $color-text: #333;
 $color-sub: #999;
 $color-line: #ccc;
 $color-link: #2f6cab; // 本文などのリンク
-$color-link-hover: #0f668f; // Boilerplate の a:hover と同じ色
+$color-link-hover: #3f8fe0; // マウスを重ねたとき
 $color-border: #e6e6e6; // ヘッダーとパンくずリストの下の罫線
 $color-pale: #eee;
 
@@ -208,7 +208,13 @@ a {
   color: $color-link;
 }
 
-// :where で詳細度を上げずに指定し、マウスを重ねたときの色は Boilerplate のままにする
+// 日付やモジュールの見出しなど、Boilerplate で色が変わらないリンクは除く
+a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title a)),
+:is(h1, h2, h3, h4, h5, h6) a:hover {
+  color: $color-link-hover;
+}
+
+// :where で詳細度を上げずに指定し、マウスを重ねたときの色を優先する
 :where(.breadcrumb, .categories, #box2) a {
   color: $color-text;
 }
@@ -679,7 +685,7 @@ iframe.flickr-embed-frame {
   color: $color-text;
   text-decoration: none;
 
-  &:hover {
+  &:where(:hover) {
     color: $color-link-hover;
   }
 }
@@ -713,10 +719,6 @@ iframe.flickr-embed-frame {
   a {
     color: $color-text;
     text-decoration: none;
-
-    &:hover {
-      color: $color-link-hover;
-    }
   }
 }
 
@@ -743,6 +745,7 @@ div > span.pager-next {
     border-bottom: 1px $color-line solid;
 
     &:hover {
+      color: $color-link; // 背景が灰色になるので、濃いほうの青にする
       opacity: .75;
       background: $color-pale;
     }
