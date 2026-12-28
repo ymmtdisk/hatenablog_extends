@@ -9,7 +9,6 @@
 | --- | --- |
 | `style_blog.scss` | blog.ymmtdisk.jp の CSS の元ファイル。`boilerplate/` に重ねる調整を書く |
 | `boilerplate/` | 土台にした [Hatena Blog Theme Boilerplate](https://github.com/hatena/Hatena-Blog-Theme-Boilerplate) 2.0.0（MIT License）。配布物のままで、編集しない |
-| `style.scss` | 以前のテーマに重ねていた CSS。`style_blog.css` への切り替えが済んだら削除する |
 | `style_portal.scss` | ymmtdisk.jp の CSS の元ファイル |
 | `script.js` | blog.ymmtdisk.jp の JavaScript の元ファイル |
 | `index.html` | `code.ymmtdisk.jp` を開いたときに `ymmtdisk.jp` へ移動させるページ |
@@ -19,7 +18,7 @@
 
 1. `style_blog.scss`、`style_portal.scss`、`script.js` のいずれかを編集する
 2. `master` に push する
-3. GitHub Actions が圧縮し、GitHub Pages に公開する
+3. GitHub Actions が圧縮し、`*.min.css` と `*.min.js` として GitHub Pages に公開する
 
 キャッシュがあるため、サイトへの反映には 10 分ほどかかることがあります。
 コンパイルに失敗した場合は公開されず、前回の内容が残ります。
@@ -37,7 +36,7 @@ npx sass style_portal.scss
 
 ```html
 <script defer src="https://code.ymmtdisk.jp/script.min.js"></script>
-<link rel="stylesheet" href="https://code.ymmtdisk.jp/style_blog.css">
+<link rel="stylesheet" href="https://code.ymmtdisk.jp/style_blog.min.css">
 ```
 
 - 「デザインCSS」には、レスポンシブ対応のテーマであることを示す次のコメントだけを残します。
@@ -60,7 +59,7 @@ npx sass style_portal.scss
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap">
-<link rel="stylesheet" href="https://code.ymmtdisk.jp/style_portal.css">
+<link rel="stylesheet" href="https://code.ymmtdisk.jp/style_portal.min.css">
 ```
 
 - 「デザインCSS」には、レスポンシブ対応のテーマであることを示す次のコメントだけを残します。
