@@ -322,17 +322,6 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
 }
 
 /* 見出し */
-// 見出しの左に付ける記号の共通部分
-%heading-mark {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  position: absolute;
-  color: $color-sub;
-  line-height: 1;
-  width: 1.6rem;
-  height: 100%;
-}
-
 .entry-title,
 .page-archive .entry-title,
 .entry-content h1 {
@@ -431,23 +420,18 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
   }
 }
 
-// 記事下やサイドバーのタイトル
+// 記事下やサイドバーのタイトル。h4 と同じ枠を付ける
 .hatena-module-title {
   position: relative;
-  vertical-align: middle;
-  font-size: 1em;
-  font-weight: normal;
-  margin-left: -1em;
-  padding-left: 1em;
+  margin-bottom: 1em;
+  padding: .12em 0 0 .45em;
   border-bottom: 0;
+  font-size: 1.05em;
+  font-weight: 600;
+  line-height: 1.5;
 
   &::before {
-    @extend %heading-mark;
-    content: "\2588";
-    font-size: 1em;
-    width: 1em;
-    top: 3px;
-    left: 0;
+    @include heading-frame(1.6em);
   }
 }
 
