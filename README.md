@@ -7,7 +7,9 @@
 
 | ファイル | 内容 |
 | --- | --- |
-| `style.scss` | blog.ymmtdisk.jp の CSS の元ファイル |
+| `style_blog.scss` | blog.ymmtdisk.jp の CSS の元ファイル。`boilerplate/` に重ねる調整を書く |
+| `boilerplate/` | 土台にした [Hatena Blog Theme Boilerplate](https://github.com/hatena/Hatena-Blog-Theme-Boilerplate) 2.0.0（MIT License）。配布物のままで、編集しない |
+| `style.scss` | 以前のテーマに重ねていた CSS。`style_blog.css` への切り替えが済んだら削除する |
 | `style_portal.scss` | ymmtdisk.jp の CSS の元ファイル |
 | `script.js` | blog.ymmtdisk.jp の JavaScript の元ファイル |
 | `index.html` | `code.ymmtdisk.jp` を開いたときに `ymmtdisk.jp` へ移動させるページ |
@@ -15,7 +17,7 @@
 
 ## 編集と公開
 
-1. `style.scss`、`style_portal.scss`、`script.js` のいずれかを編集する
+1. `style_blog.scss`、`style_portal.scss`、`script.js` のいずれかを編集する
 2. `master` に push する
 3. GitHub Actions が圧縮し、GitHub Pages に公開する
 
@@ -25,19 +27,30 @@
 push の前に SCSS の誤りを確かめるには、次のコマンドを実行します。変換後の CSS が表示されれば問題ありません。
 
 ```sh
-npx sass style.scss
+npx sass style_blog.scss
 npx sass style_portal.scss
 ```
 
 ## blog.ymmtdisk.jp での読み込み
 
+はてなブログの「headに要素を追加」に、次の内容を書きます。
+
 ```html
 <script defer src="https://code.ymmtdisk.jp/script.min.js"></script>
-<link rel="stylesheet" type="text/css" href="https://code.ymmtdisk.jp/style.min.css" />
+<link rel="stylesheet" href="https://code.ymmtdisk.jp/style_blog.css">
 ```
 
+- 「デザインCSS」には、レスポンシブ対応のテーマであることを示す次のコメントだけを残します。
+
+  ```css
+  /*
+    Theme: ymmtdisk blog
+    Responsive: yes
+  */
+  ```
+
 - `script.js` は、はてなブログがページ末尾で読み込む jQuery（1.12.4）を使います。`defer` を外すと jQuery より先に実行され、動かなくなります。
-- アイコンの表示には、はてなブログのテーマ「Innocent」が読み込む Font Awesome 4.5 を使っています。
+- ヘッダー画像は、はてなブログのデザイン設定にあります。
 
 ## ymmtdisk.jp での読み込み
 
