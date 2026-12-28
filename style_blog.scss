@@ -323,7 +323,7 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
 
 /* 見出し */
 // 「はせる」のロゴと同じフォント。はてなの「headに要素を追加」で Google Fonts から読み込む。
-// 読み込む太さは 600 だけなので、使うときは font-weight も 600 にする
+// 読み込む太さは 500 だけなので、使うときは font-weight も 500 にする
 $heading-font: "Noto Sans JP", Arial, Meiryo, Helvetica, sans-serif;
 
 .entry-title,
@@ -331,7 +331,7 @@ $heading-font: "Noto Sans JP", Arial, Meiryo, Helvetica, sans-serif;
 .entry-content h1 {
   font-family: $heading-font;
   font-size: 1.8em;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 $heading-offset: min(18px, var(--gutter) / 2); // h2 と h3 の枠をはみ出させる幅。スマホでは余白の半分まで
@@ -360,7 +360,7 @@ $heading-offset: min(18px, var(--gutter) / 2); // h2 と h3 の枠をはみ出�
   padding: .925em 0 0;
   font-family: $heading-font;
   font-size: 1.9em;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.35;
   letter-spacing: -.01em;
 
@@ -395,6 +395,7 @@ $heading-offset: min(18px, var(--gutter) / 2); // h2 と h3 の枠をはみ出�
     padding: .6em 0 0;
     font-family: $heading-font;
     font-size: 1.45em;
+    font-weight: 500;
     line-height: 1.45;
     letter-spacing: -.01em;
 
