@@ -332,7 +332,7 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
 $heading-offset: min(18px, var(--gutter) / 2); // h2 と h3 の枠をはみ出させる幅。スマホでは余白の半分まで
 
 // 見出しの左に置く枠。文字が枠からはみ出す（ポータルの .portal-heading と同じ考え方）
-// 文字の左端は本文にそろえ、枠だけを $offset の分、左の余白にはみ出させる
+// 枠は $offset の分、本文の左端より外に出す
 @mixin heading-frame($size, $offset) {
   content: "";
   position: absolute;
@@ -370,7 +370,8 @@ $heading-offset: min(18px, var(--gutter) / 2); // h2 と h3 の枠をはみ出�
   margin-left: auto;
 }
 
-// 枠は h3、h4、h5 の順に小さくし、h6 は塗りつぶした点にする
+// 枠は h3、h4、h5 の順に小さくし、h6 は塗りつぶした点にする。
+// h5 と h6 は枠をはみ出させず、文字の左に並べる
 .entry-content {
   h3,
   h4,
@@ -405,19 +406,21 @@ $heading-offset: min(18px, var(--gutter) / 2); // h2 と h3 の枠をはみ出�
   }
 
   h5 {
+    padding-left: 1.15em;
     font-size: 1.08em;
 
     &::before {
-      @include heading-frame(.7em, .95em);
+      @include heading-frame(.7em, 0em);
       top: .42em;
     }
   }
 
   h6 {
+    padding-left: 1.15em;
     font-size: 1em;
 
     &::before {
-      @include heading-frame(.42em, .81em);
+      @include heading-frame(.42em, -.12em);
       top: .55em;
       background: $color-frame;
     }
