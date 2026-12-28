@@ -1,0 +1,741 @@
+// ymmtdisk.jp が読み込むのは style_portal.css。master に push すると、GitHub Actions がこのファイルから作って公開する
+// 土台の参考: Hatena Blog Theme Boilerplate (MIT License)
+// 構成の参考: Illustfolio 3 by sanographix
+
+// 調整はここだけで大丈夫
+$color-ink: #1b262c; // 高架下の影
+$color-sub: #5c686d;
+$color-frame: #a3abad; // 「はせる」の枠線
+$color-line: #dde1e2;
+$color-blue: #1f6f8f; // 雪の日の傘
+$color-paper: #fff;
+
+$content-width: 1120px;
+$gutter: 20px;
+$columns: 3;
+$thumb-ratio: 3 / 2;
+$hero-ratio: 12 / 5; // キービジュアルの縦横比（PC）
+$hero-position: 50% 40%; // 写真のどこを見せるか
+
+$bp-tablet: 768px;
+$bp-pc: 1120px;
+
+@mixin min($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+// 中央寄せの枠。左右の余白を含めた幅にする
+@mixin container {
+  box-sizing: border-box;
+  max-width: $content-width + $gutter * 2;
+  margin: 0 auto;
+}
+
+/* 基本 */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: $color-paper;
+  color: $color-ink;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: $color-ink;
+  text-decoration-color: $color-frame;
+  text-underline-offset: .25em;
+
+  &:hover {
+    color: $color-blue;
+  }
+}
+
+a,
+button,
+input {
+  &:focus-visible {
+    outline: 2px solid $color-ink;
+    outline-offset: 3px;
+  }
+}
+
+a.keyword {
+  text-decoration: none;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ヘッダー */
+.portal-inner,
+#blog-title,
+.portal-nav {
+  @include container;
+  padding: 0 $gutter;
+}
+
+#container-inner {
+  @include min($bp-tablet) {
+    position: relative;
+  }
+}
+
+#blog-title {
+  padding-top: 28px;
+
+  @include min($bp-tablet) {
+    height: 112px;
+    padding-top: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  // Noto Sans JP は、はてなの「headに要素を追加」で Google Fonts から読み込む
+  #title a {
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: bold;
+  }
+}
+
+#title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  @include min($bp-tablet) {
+    font-size: 28px;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+#blog-description {
+  display: none;
+}
+
+.portal-nav {
+  @include min($bp-tablet) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 112px;
+    pointer-events: none; // 下に重なるブログタイトルを押せるようにする
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    margin: 0;
+    padding: 4px 0 14px;
+    list-style: none;
+
+    @include min($bp-tablet) {
+      justify-content: flex-end;
+      align-items: center;
+      height: 100%;
+      padding: 0;
+      gap: 0 28px;
+    }
+  }
+
+  a {
+    display: block;
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+
+    @include min($bp-tablet) {
+      pointer-events: auto;
+      font-size: 16px;
+    }
+  }
+}
+
+/* キービジュアル */
+.portal-hero {
+  // スマホは少し拡大して、写真の右下の著作権表示が途中で切れないようにする
+  aspect-ratio: 1 / 1;
+  background: #c9cfd0 50% 0 / auto 108% no-repeat;
+
+  @include min($bp-tablet) {
+    aspect-ratio: $hero-ratio;
+    max-height: 76vh;
+    width: 100%;
+    background-position: $hero-position;
+    background-size: cover;
+  }
+}
+
+/* 見出し */
+// 「はせる」のロゴのように、文字が枠からはみ出す
+.portal-heading {
+  position: relative;
+  box-sizing: border-box;
+  width: 112px;
+  height: 112px;
+  margin: 0;
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1;
+  white-space: nowrap;
+
+  @include min($bp-tablet) {
+    width: 148px;
+    height: 148px;
+    font-size: 66px;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid $color-frame;
+  }
+
+  span {
+    position: absolute;
+    left: 34px;
+    top: 20px;
+
+    @include min($bp-tablet) {
+      left: 46px;
+      top: 26px;
+    }
+  }
+}
+
+/* 自己紹介 */
+.portal-profile {
+  padding: 56px 0 64px;
+
+  @include min($bp-tablet) {
+    padding: 88px 0 104px;
+  }
+
+  .portal-inner {
+    @include min($bp-tablet) {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 28px 40px;
+      align-items: start;
+    }
+
+    @include min($bp-pc) {
+      grid-template-columns: 360px minmax(0, 1fr) 210px;
+    }
+  }
+}
+
+.portal-about {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 32px 0 28px;
+
+  @include min($bp-tablet) {
+    gap: 28px;
+    margin: 0;
+  }
+}
+
+.portal-photo {
+  flex: none;
+  display: block;
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+
+  @include min($bp-tablet) {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+.portal-lead {
+  margin: 0;
+  font-size: clamp(15px, 4.1vw, 17px);
+  line-height: 1.9;
+
+  @include min($bp-tablet) {
+    font-size: 18px;
+    line-height: 2;
+  }
+}
+
+.portal-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include min($bp-tablet) {
+    grid-column: 2;
+  }
+
+  @include min($bp-pc) {
+    grid-column: auto;
+    display: block;
+  }
+
+  a {
+    display: block;
+    padding: 9px 0;
+    font-size: 15px;
+
+    @include min($bp-pc) {
+      padding: 6px 0;
+    }
+  }
+}
+
+.portal-activities {
+  padding-top: 8px;
+  padding-bottom: 32px;
+
+  @include min($bp-tablet) {
+    padding-bottom: 40px;
+  }
+}
+
+// トップの1ページ目以外では、ページ内のスクリプトが html に not-top を付ける
+.not-top {
+  .portal-hero,
+  .portal-profile,
+  .portal-activities {
+    display: none;
+  }
+}
+
+/* 本体 */
+#content,
+.breadcrumb,
+#footer {
+  @include container;
+  padding-left: $gutter;
+  padding-right: $gutter;
+}
+
+.not-top #content {
+  padding-top: 40px;
+}
+
+/* 記事一覧（トップを一覧形式にしたとき・カテゴリーページ） */
+.archive-header-category {
+  margin: 0 0 24px;
+  font-size: 18px;
+}
+
+.archive-entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 14px;
+
+  @include min($bp-tablet) {
+    grid-template-columns: repeat($columns, minmax(0, 1fr));
+    gap: 44px 24px;
+  }
+}
+
+.archive-entry {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+
+  .entry-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    @include min($bp-tablet) {
+      font-size: 17px;
+    }
+
+    a {
+      text-decoration: none;
+
+      // タイル全体を押せるようにする
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+    }
+  }
+
+  &:hover .entry-title a {
+    color: $color-blue;
+    text-decoration: underline;
+  }
+
+  .date {
+    font-size: 13px;
+  }
+
+  .categories {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+    margin-top: 4px;
+    font-size: 13px;
+  }
+
+  .entry-description,
+  .archive-entry-body,
+  .social-buttons {
+    display: none;
+  }
+
+  // 画像がない記事は、枠だけの一枚にして題名を置く
+  &:not(:has(.entry-thumb)) {
+    .archive-entry-header {
+      box-sizing: border-box;
+      aspect-ratio: $thumb-ratio;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid $color-frame;
+
+      @include min($bp-tablet) {
+        padding: 20px;
+      }
+    }
+
+    .entry-title {
+      @include min($bp-tablet) {
+        font-size: 20px;
+      }
+    }
+  }
+
+  // 画像を必ずタイルの一番上に固定する（HTMLの並び順や入れ子に左右されない）
+  &:has(.entry-thumb) {
+    position: relative !important;
+    padding-top: calc(66.667% + 10px) !important;
+  }
+
+  :has(.entry-thumb) {
+    position: static !important;
+    margin-bottom: 0 !important;
+  }
+
+  .entry-thumb {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    float: none !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: $thumb-ratio;
+    margin: 0 !important;
+    background-size: cover;
+    background-position: center;
+  }
+}
+
+.date,
+.categories {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+
+  a {
+    color: $color-sub;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.categories a {
+  margin-right: 12px;
+}
+
+/* 個別記事（トップが全文形式のときもこの見た目） */
+.entry {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto 72px;
+}
+
+.entry-header {
+  margin: 0 0 24px;
+
+  .entry-title {
+    margin: 2px 0 4px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    a {
+      text-decoration: none;
+    }
+  }
+}
+
+.entry-header-menu {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 13px;
+}
+
+/* 記事の中身 */
+.entry-content {
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  p {
+    margin: 0 0 1.4em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 2em 0 .8em;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2 {
+    font-size: 20px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  img {
+    vertical-align: bottom;
+  }
+
+  iframe {
+    max-width: 100%;
+
+    &.embed-card {
+      display: block;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+    }
+  }
+
+  cite.hatena-citation {
+    display: none;
+  }
+
+  figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    color: $color-sub;
+  }
+
+  blockquote {
+    margin: 0 0 1.4em;
+    padding: 16px 20px;
+    border: 1px solid $color-frame;
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  ul,
+  ol {
+    margin: 0 0 1.4em;
+    padding-left: 1.5em;
+  }
+
+  pre {
+    padding: 16px;
+    overflow-x: auto;
+    background: #f5f5f5;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin-bottom: 1.4em;
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: 8px 12px;
+    border: 1px solid $color-line;
+  }
+
+  hr {
+    margin: 2.5em 0;
+    border: 0;
+    border-top: 1px solid $color-line;
+  }
+}
+
+/* 記事下 */
+.entry-footer {
+  margin-top: 24px;
+  font-size: 13px;
+  color: $color-sub;
+
+  a {
+    color: $color-sub;
+  }
+}
+
+.entry-footer-section {
+  margin: 0 0 12px;
+}
+
+.comment-box ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leave-comment-title {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid $color-frame;
+  color: $color-ink;
+}
+
+/* ページ送り・パンくず */
+.pager {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  padding: 56px 0;
+  font-size: 15px;
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.breadcrumb {
+  margin-top: 32px;
+  font-size: 13px;
+  color: $color-sub;
+
+  a {
+    color: $color-sub;
+  }
+}
+
+/* ページ下部 */
+// リンク集とプロフィールは上に移したので隠す
+.hatena-module-links,
+.hatena-module-profile {
+  display: none;
+}
+
+.hatena-module {
+  padding: 24px 0;
+  font-size: 15px;
+}
+
+.hatena-module-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: $color-sub;
+
+  a {
+    color: $color-sub;
+    text-decoration: none;
+  }
+}
+
+.hatena-urllist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-block;
+    padding: 6px 0;
+    text-decoration: none;
+  }
+}
+
+.search-form {
+  display: flex;
+  border: 1px solid $color-frame;
+}
+
+.search-module-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  border: 0;
+  background: none;
+  font-size: 16px;
+}
+
+.search-module-button {
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: $color-ink;
+  cursor: pointer;
+}
+
+/* フッター */
+#footer {
+  padding-top: 40px;
+  padding-bottom: 56px;
+  text-align: center;
+  font-size: 13px;
+  color: $color-sub;
+
+  a {
+    color: $color-sub;
+  }
+
+  p {
+    margin: 4px 0;
+  }
+}
