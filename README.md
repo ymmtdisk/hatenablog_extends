@@ -36,6 +36,9 @@ npx sass style_portal.scss
 
 ```html
 <script defer src="https://code.ymmtdisk.jp/script.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@600&display=swap">
 <link rel="stylesheet" href="https://code.ymmtdisk.jp/style_blog.min.css">
 ```
 
@@ -48,6 +51,7 @@ npx sass style_portal.scss
   */
   ```
 
+- Noto Sans JP は、記事内の h2 と h3 に使います。軽くするため、使う太さ（600）だけを読み込みます。
 - `script.js` は、はてなブログがページ末尾で読み込む jQuery（1.12.4）を使います。`defer` を外すと jQuery より先に実行され、動かなくなります。
 - ヘッダー画像は、はてなブログのデザイン設定にあります。
 
