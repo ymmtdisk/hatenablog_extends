@@ -329,12 +329,15 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
   font-weight: normal;
 }
 
+$heading-offset: min(18px, var(--gutter) / 2); // h2 と h3 の枠をはみ出させる幅。スマホでは余白の半分まで
+
 // 見出しの左に置く枠。文字が枠からはみ出す（ポータルの .portal-heading と同じ考え方）
-@mixin heading-frame($size) {
+// 文字の左端は本文にそろえ、枠だけを $offset の分、左の余白にはみ出させる
+@mixin heading-frame($size, $offset) {
   content: "";
   position: absolute;
   top: 0;
-  left: 0;
+  left: calc(-1 * #{$offset});
   box-sizing: border-box;
   width: $size;
   height: $size;
@@ -349,14 +352,14 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
   position: relative;
   isolation: isolate;
   margin: 2.2em 0 1em;
-  padding: .925em 0 0 .72em;
+  padding: .925em 0 0;
   font-size: 1.9em;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -.01em;
 
   &::before {
-    @include heading-frame(2.4em);
+    @include heading-frame(2.4em, $heading-offset);
   }
 }
 
@@ -382,43 +385,40 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
 
   h3 {
     margin: 2.2em 0 1em;
-    padding: .6em 0 0 .6em;
+    padding: .6em 0 0;
     font-size: 1.45em;
     line-height: 1.45;
     letter-spacing: -.01em;
 
     &::before {
-      @include heading-frame(2.1em);
+      @include heading-frame(2.1em, $heading-offset);
     }
   }
 
   h4 {
-    padding: .27em 0 0 .5em;
+    padding: .27em 0 0;
     font-size: 1.2em;
 
     &::before {
-      @include heading-frame(1.7em);
+      @include heading-frame(1.7em, .5em);
     }
   }
 
   h5 {
-    padding-left: 1.15em;
     font-size: 1.08em;
 
     &::before {
-      @include heading-frame(.7em);
+      @include heading-frame(.7em, .95em);
       top: .42em;
     }
   }
 
   h6 {
-    padding-left: 1.15em;
     font-size: 1em;
 
     &::before {
-      @include heading-frame(.42em);
+      @include heading-frame(.42em, .81em);
       top: .55em;
-      left: .12em;
       background: $color-frame;
     }
   }
@@ -429,14 +429,14 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
   position: relative;
   isolation: isolate;
   margin-bottom: 1em;
-  padding: .27em 0 0 .5em;
+  padding: .27em 0 0;
   border-bottom: 0;
   font-size: 1.05em;
   font-weight: 600;
   line-height: 1.5;
 
   &::before {
-    @include heading-frame(1.7em);
+    @include heading-frame(1.7em, .5em);
   }
 }
 
