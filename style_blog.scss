@@ -12,6 +12,7 @@
 $color-text: #333;
 $color-sub: #999;
 $color-line: #ccc;
+$color-link: #2f6cab; // 本文などのリンク
 $color-link-hover: #0f668f; // Boilerplate の a:hover と同じ色
 $color-border: #e6e6e6; // ヘッダーとパンくずリストの下の罫線
 $color-pale: #eee;
@@ -203,6 +204,10 @@ span.parentheses {
 }
 
 /* リンクの色 */
+a {
+  color: $color-link;
+}
+
 // :where で詳細度を上げずに指定し、マウスを重ねたときの色は Boilerplate のままにする
 :where(.breadcrumb, .categories, #box2) a {
   color: $color-text;
