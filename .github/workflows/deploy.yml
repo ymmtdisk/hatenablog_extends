@@ -30,9 +30,6 @@ jobs:
           npx --yes sass@2.3.0 style_blog.scss _site/style_blog.min.css --style=compressed --no-source-map --no-charset
           npx --yes sass@2.3.0 style_portal.scss _site/style_portal.min.css --style=compressed --no-source-map --no-charset
           npx --yes terser@5.51.4 script.js -c -m -o _site/script.min.js
-          # 以前の名前。両サイトの読み込みを *.min.css に切り替えたら削除する
-          cp _site/style_blog.min.css _site/style_blog.css
-          cp _site/style_portal.min.css _site/style_portal.css
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
       - id: deployment
