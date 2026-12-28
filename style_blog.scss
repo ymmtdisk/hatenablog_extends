@@ -16,7 +16,7 @@ $color-link: #2f6cab; // 本文などのリンク
 $color-link-hover: #3f8fe0; // マウスを重ねたとき
 $color-border: #e6e6e6; // ヘッダーとパンくずリストの下の罫線
 $color-pale: #eee;
-$color-frame: #a3abad; // 見出しの枠。ポータルと同じ色
+$color-frame: #ced3d4; // 見出しの枠
 
 $bp-sp: 480px;
 $bp-tablet: 768px;
@@ -339,6 +339,7 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
   width: $size;
   height: $size;
   border: 1px solid $color-frame;
+  z-index: -1; // 文字の後ろに置く。見出し側に isolation: isolate が要る
 }
 
 // 文字は枠の下側に寄せる。2行目からは枠の下に出る
@@ -346,6 +347,7 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
 .search-result .archive-heading,
 .archive-header-category .archive-heading {
   position: relative;
+  isolation: isolate;
   margin: 2.2em 0 1em;
   padding: .925em 0 0 .72em;
   font-size: 1.9em;
@@ -372,6 +374,7 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
   h5,
   h6 {
     position: relative;
+    isolation: isolate;
     margin: 2em 0 .9em;
     font-weight: 600;
     line-height: 1.5;
@@ -379,21 +382,22 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
 
   h3 {
     margin: 2.2em 0 1em;
-    padding: .2em 0 0 .6em;
+    padding: .6em 0 0 .6em;
     font-size: 1.45em;
+    line-height: 1.45;
     letter-spacing: -.01em;
 
     &::before {
-      @include heading-frame(1.9em);
+      @include heading-frame(2.1em);
     }
   }
 
   h4 {
-    padding: .12em 0 0 .45em;
+    padding: .27em 0 0 .5em;
     font-size: 1.2em;
 
     &::before {
-      @include heading-frame(1.6em);
+      @include heading-frame(1.7em);
     }
   }
 
@@ -423,15 +427,16 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
 // 記事下やサイドバーのタイトル。h4 と同じ枠を付ける
 .hatena-module-title {
   position: relative;
+  isolation: isolate;
   margin-bottom: 1em;
-  padding: .12em 0 0 .45em;
+  padding: .27em 0 0 .5em;
   border-bottom: 0;
   font-size: 1.05em;
   font-weight: 600;
   line-height: 1.5;
 
   &::before {
-    @include heading-frame(1.6em);
+    @include heading-frame(1.7em);
   }
 }
 
