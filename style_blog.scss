@@ -219,6 +219,12 @@ a:hover:where(:not(.keyword, .date a, .comment-metadata a, .hatena-module-title 
   color: $color-text;
 }
 
+/* 記事のヘッダー */
+.entry-header {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 /* カテゴリー */
 .categories a {
   margin-right: .8em;
